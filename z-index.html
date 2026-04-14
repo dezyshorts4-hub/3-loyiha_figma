@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFT Marketplace - Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#2b2b2b;
+      --panel:#3a3a3a;
+      --text:#ffffff;
+      --muted:#cccccc;
+      --muted-2:rgba(255,255,255,.56);
+      --purple:#a259ff;
+      --purple-2:#b56cff;
+      --shadow:0 18px 50px rgba(0,0,0,.28);
+      --max:1050px; /* Standart kenglik */
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:"Work Sans", "Inter", sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      min-height:100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    button,input{
+      font:inherit;
+    }
+
+    img{
+      display:block;
+      width:100%;
+    }
+
+    .container{
+      width:min(var(--max), calc(100% - 60px));
+      margin:0 auto;
+    }
+
+    /* =========================================
+       HEADER (NAVBAR) QISMI
+       ========================================= */
+    .topbar{
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px; /* Ikki yondan joy */
+      background: transparent;
+    }
+
+    .logo{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Mono', monospace; /* Logodagi maxsus shrift */
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .logo-mark svg{
+      width: 32px;
+      height: 32px;
+      color: var(--purple);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav{
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      font-size: 16px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav a{
+      transition: color 0.2s ease;
+    }
+    
+    .nav a:hover{
+      color: var(--purple);
+    }
+
+    .signup-btn{
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 30px;
+      border-radius: 20px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.3s ease;
+    }
+    
+    .signup-btn:hover {
+      background: var(--purple-2);
+    }
+
+    .signup-btn svg{
+      width: 20px;
+      height: 20px;
+    }
+
+    /* =========================================
+       SIGN UP BLOCK (ASOSIY QISM)
+       ========================================= */
+    .signup-section{
+      display: flex;
+      flex: 1; /* Qolgan bo'sh joyni egallaydi */
+    }
+
+    .signup-left{
+      width: 50%;
+      background: #111;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .signup-left img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .signup-right{
+      width: 50%;
+      padding: 60px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .signup-content{
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    .signup-content h2{
+      font-size: 51px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .signup-content p{
+      color: var(--muted);
+      font-size: 22px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .signup-form{
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .input-wrap{
+      width: 100%;
+      height: 46px;
+      border-radius: 20px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .input-icon{
+      position: absolute;
+      left: 20px;
+      width: 20px;
+      height: 20px;
+      color: #858584;
+    }
+
+    .input-wrap input{
+      width: 100%;
+      height: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      padding-left: 55px;
+      padding-right: 20px;
+      font-size: 16px;
+      color: #2b2b2b;
+      border-radius: 20px;
+    }
+
+    .input-wrap input::placeholder{
+      color: #858584;
+    }
+
+    .create-btn{
+      margin-top: 15px;
+      height: 46px;
+      border: 0;
+      border-radius: 20px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .create-btn:hover {
+      background: var(--purple-2);
+    }
+
+    /* =========================================
+       MOSLASHUVCHANLIK (RESPONSIVE)
+       ========================================= */
+    @media (max-width: 980px){
+      .nav{display:none} /* Kichik ekranda menyularni yashiramiz */
+      .signup-section{flex-direction: column;}
+      .signup-left{width: 100%; height: 400px; flex: none;}
+      .signup-right{width: 100%; padding: 40px;}
+    }
+
+    @media (max-width: 640px){
+      .topbar{padding: 0 20px; height: 80px;}
+      .logo{font-size: 18px;}
+      .signup-right{padding: 40px 20px;}
+      .signup-content h2{font-size: 38px;}
+      .signup-content p{font-size: 16px;}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="logo" href="#" aria-label="NFT Marketplace">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 8h18"/><path d="M5 8V5h14v3"/><path d="M6 8v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M9 11h6"/><path d="M9 14h6"/>
+        </svg>
+      </span>
+      <span>NFT Marketplace</span>
+    </a>
+
+    <div class="nav-container">
+      <nav class="nav" aria-label="Primary">
+        <a href="z2.html">Marketplace</a>
+        <a href="index.html#rankings">Rankings</a>
+        <a href="index.html#wallet">Connect a wallet</a>
+      </nav>
+
+      <button class="signup-btn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        Sign Up
+      </button>
+    </div>
+  </header>
+
+  <section class="signup-section">
+    <div class="signup-left">
+      <img src="katta.png" alt="NFT visual">
+    </div>
+
+    <div class="signup-right">
+      <div class="signup-content">
+        <h2>Create Account</h2>
+        <p>Welcome! Enter Your Details And Start Creating, Collecting And Selling NFTs.</p>
+
+        <form class="signup-form" onsubmit="return false;">
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <input type="text" placeholder="Username" required>
+          </div>
+
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <input type="email" placeholder="Email Address" required>
+          </div>
+
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" placeholder="Password" required>
+          </div>
+
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </span>
+            <input type="password" placeholder="Confirm Password" required>
+          </div>
+
+          <button type="submit" class="create-btn">Create account</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

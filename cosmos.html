@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NFT Marketplace - Connect Wallet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #2B2B2B;
+      --bg-light: #3B3B3B;
+      --purple: #A259FF;
+      --purple-2: #B56CFF;
+      --text-main: #FFFFFF;
+      --text-muted: #858584;
+      --max: 1050px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Work Sans", sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 60px));
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       HEADER (NAVBAR)
+       ========================================= */
+    .topbar {
+      height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 50px;
+      background: var(--bg-dark);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Space Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .logo-mark svg {
+      width: 32px;
+      height: 32px;
+      color: var(--purple);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .nav a:hover {
+      color: var(--purple);
+      transition: color 0.2s ease;
+    }
+
+    .signup-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 30px;
+      border-radius: 20px;
+      background: var(--purple);
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .signup-btn:hover {
+      background: var(--purple-2);
+    }
+
+    /* =========================================
+       CONNECT WALLET ASOSIY QISMI
+       ========================================= */
+    .connect-section {
+      display: flex;
+      flex: 1;
+    }
+
+    .connect-left {
+      width: 50%;
+      background: #111;
+      position: relative;
+    }
+
+    .connect-left img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .connect-right {
+      width: 50%;
+      padding: 60px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .connect-content {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    .connect-content h1 {
+      font-size: 51px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .connect-content p {
+      color: #fff;
+      font-size: 22px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .wallet-options {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .wallet-btn {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-light);
+      border: 1px solid var(--purple);
+      border-radius: 20px;
+      padding: 0 40px;
+      height: 72px;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      text-align: left;
+    }
+
+    .wallet-btn:hover {
+      background: #4B4B4B;
+      transform: translateY(-3px);
+    }
+
+    .wallet-btn img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .footer-section {
+      background-color: var(--bg-light);
+      padding: 40px 0 30px;
+      margin-top: auto;
+    }
+    
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-col {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .footer-title, .footer-col .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 22px;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .footer-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #ccc;
+      margin-bottom: 20px;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a img { width: 32px; height: 32px; }
+    
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .footer-links a {
+      color: #ccc;
+      font-size: 16px;
+    }
+
+    .footer-links a:hover { color: #fff; }
+    
+    .footer-form {
+      display: flex;
+      background: #fff;
+      border-radius: 20px;
+      height: 60px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .footer-form input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding-left: 20px;
+      font-size: 16px;
+      outline: none;
+      color: #2B2B2B;
+    }
+
+    .footer-form button {
+      background: var(--purple);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 0 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .footer-bottom {
+      border-top: 1px solid #858584;
+      padding-top: 20px;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    /* =========================================
+       RESPONSIVE (MOSLASHUVCHANLIK)
+       ========================================= */
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .connect-section { flex-direction: column; }
+      .connect-left { width: 100%; height: 400px; }
+      .connect-right { width: 100%; padding: 40px; align-items: center; }
+      .footer-top { flex-direction: column; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar { padding: 0 20px; height: 80px; }
+      .logo { font-size: 18px; }
+      .connect-right { padding: 40px 20px; }
+      .connect-content h1 { font-size: 38px; }
+      .connect-content p { font-size: 16px; margin-bottom: 30px;}
+      .wallet-btn { font-size: 18px; height: 60px; padding: 0 20px; gap: 15px;}
+      .wallet-btn img { width: 30px; height: 30px; }
+      .footer-form { flex-direction: column; background: transparent; height: auto; gap: 15px; }
+      .footer-form input { background: #fff; height: 60px; border-radius: 20px; }
+      .footer-form button { width: 100%; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M3 8h18"/><path d="M5 8V5h14v3"/><path d="M6 8v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M9 11h6"/><path d="M9 14h6"/>
+        </svg>
+      </span>
+      <span>NFT Marketplace</span>
+    </a>
+
+    <div class="nav-container">
+      <nav class="nav">
+        <a href="z2.html">Marketplace</a>
+        <a href="reytin.html">Rankings</a>
+        <a href="cosmos.html">Connect a wallet</a>
+      </nav>
+
+      <a href="z-index.html" class="signup-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        Sign Up
+      </a>
+    </div>
+  </header>
+
+  <section class="connect-section">
+    <div class="connect-left">
+      <img src="ohir.png" alt="Space Cosmos Artwork">
+    </div>
+
+    <div class="connect-right">
+      <div class="connect-content">
+        <h1>Connect Wallet</h1>
+        <p>Choose a wallet you want to connect. There are several wallet providers.</p>
+        
+        <div class="wallet-options">
+          
+          <button class="wallet-btn">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="Metamask">
+            <span>Metamask</span>
+          </button>
+          
+          <button class="wallet-btn">
+            <img src="https://raw.githubusercontent.com/WalletConnect/walletconnect-assets/master/Icon/Blue%20(Default)/Icon.svg" alt="Wallet Connect">
+            <span>Wallet Connect</span>
+          </button>
+          
+          <button class="wallet-btn">
+            <img src="https://cdn.iconscout.com/icon/free/png-256/free-coinbase-3628704-3029929.png" alt="Coinbase">
+            <span>Coinbase</span>
+          </button>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-section">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-col">
+          <div class="logo">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#a259ff" stroke-width="2" stroke-linecap="round">
+              <path d="M3 8h18"/><path d="M5 8V5h14v3"/><path d="M6 8v9a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M9 11h6"/><path d="M9 14h6"/>
+            </svg>
+            NFT Marketplace
+          </div>
+          <p class="footer-desc">NFT marketplace UI created<br>with Anima for Figma.</p>
+          <div class="community-info">
+            <p>Join our community</p>
+            <div class="social-icons">
+              <a href="#"><img src="https://api.iconify.design/tabler:brand-discord.svg?color=%23cccccc" alt="Discord"></a>
+              <a href="#"><img src="https://api.iconify.design/tabler:brand-youtube.svg?color=%23cccccc" alt="YouTube"></a>
+              <a href="#"><img src="https://api.iconify.design/tabler:brand-twitter.svg?color=%23cccccc" alt="Twitter"></a>
+              <a href="#"><img src="https://api.iconify.design/tabler:brand-instagram.svg?color=%23cccccc" alt="Instagram"></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-title">Explore</h3>
+          <div class="footer-links">
+            <a href="z2.html">Marketplace</a>
+            <a href="reytin.html">Rankings</a>
+            <a href="cosmos.html">Connect a wallet</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-title">Join Our Weekly Digest</h3>
+          <p class="footer-desc">Get exclusive promotions & updates<br>straight to your inbox.</p>
+          <form class="footer-form" onsubmit="event.preventDefault();">
+            <input type="email" placeholder="Enter your email here" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>Ⓒ NFT Market. Use this template freely.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
